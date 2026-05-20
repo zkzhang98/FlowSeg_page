@@ -176,6 +176,10 @@
       background: #fff;
     }
 
+    .paper-figure.narrow img {
+      width: 70%;
+    }
+
     code {
       padding: 2px 5px;
       border-radius: 4px;
@@ -231,6 +235,10 @@
         margin-left: 0;
         margin-right: 0;
       }
+
+      .paper-figure.narrow img {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -256,6 +264,9 @@
         <span class="small"><sup>*</sup>Corresponding authors</span>
       </p>
       <div class="links">
+        <!-- [Codex修改]: 恢复 Paper/Code 按钮；将 href 中的 # 替换为实际论文和代码链接即可。 -->
+        <a class="button" href="#" aria-label="Paper link">Paper</a>
+        <a class="button" href="#" aria-label="Code link">Code</a>
         <a class="button" href="#citation" aria-label="BibTeX link">BibTeX</a>
       </div>
     </div>
@@ -334,7 +345,8 @@
       <p>
         On ReasonSeg test, FlowSeg reaches 54.7 cIoU, outperforming the baseline by 13.7 points.
       </p>
-      <figure class="paper-figure">
+      <!-- [Codex修改]: ReasonSeg 表格为单栏表，桌面端按 70% 宽度居中显示，避免强制拉伸。 -->
+      <figure class="paper-figure narrow">
         <img src="assets/table_2_reasonseg_results.png" alt="Reasoning segmentation results on ReasonSeg validation and test sets" onerror="this.closest('figure').style.display='none'">
         <figcaption>Reasoning segmentation results on ReasonSeg validation and test sets.</figcaption>
       </figure>
