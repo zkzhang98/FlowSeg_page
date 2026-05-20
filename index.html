@@ -161,32 +161,21 @@
       margin-bottom: 5px;
     }
 
-    .asset {
+    .paper-figure {
       margin: 18px 0;
-      border: 1px dashed #aab7c8;
-      border-radius: 8px;
-      background: #fbfcfe;
-      overflow: hidden;
-    }
-
-    .asset-header {
-      padding: 10px 14px;
-      border-bottom: 1px dashed #c7d0dc;
-      color: #374151;
-      background: #f2f5f9;
-      font-weight: 700;
-    }
-
-    .asset-body {
-      min-height: 210px;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      color: var(--muted);
       text-align: center;
     }
 
-    .asset-body code,
+    .paper-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
     code {
       padding: 2px 5px;
       border-radius: 4px;
@@ -196,52 +185,10 @@
       font-size: 0.92em;
     }
 
-    .caption {
-      padding: 0 14px 12px;
+    figcaption {
+      margin-top: 8px;
       color: var(--muted);
       font-size: 14px;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 16px 0 8px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    table {
-      width: 100%;
-      min-width: 720px;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th,
-    td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--line);
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    th:first-child,
-    td:first-child {
-      text-align: left;
-    }
-
-    thead th {
-      background: #f4f6f8;
-      font-weight: 700;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .ours td {
-      background: #eef4ff;
-      font-weight: 700;
     }
 
     .small {
@@ -280,8 +227,9 @@
         grid-template-columns: 1fr;
       }
 
-      .asset-body {
-        min-height: 160px;
+      .paper-figure {
+        margin-left: 0;
+        margin-right: 0;
       }
     }
   </style>
@@ -294,13 +242,21 @@
       <p class="subtitle">
         Bidirectional semantic guidance for better language-mask alignment in query-based LLM-conditioned segmentation.
       </p>
-      <!-- [Codex修改]: 作者与链接信息在 0_sec 稿件片段中未出现，先保留可替换占位。 -->
-      <p class="authors">Author One<sup>1</sup>, Author Two<sup>1</sup>, Author Three<sup>2</sup> &nbsp; <span class="small">(replace with final author list)</span></p>
-      <p class="authors"><sup>1</sup>Affiliation One &nbsp; <sup>2</sup>Affiliation Two</p>
+      <!-- [Codex修改]: 根据用户提供的 ICML author list 替换作者、机构与通讯作者标注。 -->
+      <p class="authors">
+        Zekang Zhang<sup>1</sup>, Guangyu Gao<sup>1</sup>, Youyun Tang<sup>2</sup>, ChengJing Wu<sup>2</sup>,
+        Xiaochao Qu<sup>2</sup>, Chi Harold Liu<sup>1</sup>, Jianbo Jiao<sup>3</sup>,
+        Yunchao Wei<sup>4,5</sup>, Luoqi Liu<sup>2,*</sup>, Ting Liu<sup>2,*</sup>
+      </p>
+      <p class="authors">
+        <sup>1</sup>School of Computer Science, Beijing Institute of Technology<br>
+        <sup>2</sup>Meitu.inc &nbsp; <sup>3</sup>School of Computer Science, University of Birmingham<br>
+        <sup>4</sup>WEI Lab, Institute of Information Science, Beijing Jiaotong University<br>
+        <sup>5</sup>Beijing Key Laboratory of Advanced Information Science and Network<br>
+        <span class="small"><sup>*</sup>Corresponding authors</span>
+      </p>
       <div class="links">
-        <a class="button" href="#" aria-label="Paper link placeholder">Paper</a>
-        <a class="button" href="#" aria-label="Code link placeholder">Code</a>
-        <a class="button" href="#" aria-label="BibTeX link">BibTeX</a>
+        <a class="button" href="#citation" aria-label="BibTeX link">BibTeX</a>
       </div>
     </div>
   </header>
@@ -326,20 +282,13 @@
         In query-based LLM-conditioned segmentation, the model may already produce a candidate mask that overlaps well with the target object, but the final matching step can select a semantically wrong candidate.
         FlowSeg treats language grounding as part of the generation dynamics rather than only a post-hoc selection signal.
       </p>
-      <div class="asset">
-        <div class="asset-header">Figure 1: Motivation of FlowSeg</div>
-        <div class="asset-body">
-          <div>
-            Placeholder image file:<br>
-            <code>assets/figure_1_motivation.png</code><br><br>
-            Original paper source:<br>
-            <code>1_materials/figure 1_v3.5.pdf</code>
-          </div>
-        </div>
-        <div class="caption">
+      <!-- [Codex修改]: 改为真实图片引用；图片未放入 assets 时自动隐藏，资源补齐后无需修改 HTML。 -->
+      <figure class="paper-figure">
+        <img src="assets/figure_1_motivation.png" alt="Motivation of FlowSeg" onerror="this.closest('figure').style.display='none'">
+        <figcaption>
           Existing query-based propose-then-select pipelines often generate accurate mask candidates but fail to select the one that matches the linguistic condition.
-        </div>
-      </div>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="method">
@@ -362,20 +311,12 @@
           A lightweight refinement module selectively improves uncertain boundary regions while preserving confident mask interiors.
         </div>
       </div>
-      <div class="asset">
-        <div class="asset-header">Figure 2: Main Pipeline of FlowSeg</div>
-        <div class="asset-body">
-          <div>
-            Placeholder image file:<br>
-            <code>assets/figure_2_pipeline.png</code><br><br>
-            Original paper source:<br>
-            <code>1_materials/pipeline_v2.pdf</code>
-          </div>
-        </div>
-        <div class="caption">
+      <figure class="paper-figure">
+        <img src="assets/figure_2_pipeline.png" alt="Main pipeline of FlowSeg" onerror="this.closest('figure').style.display='none'">
+        <figcaption>
           Bidirectional Semantic Flow enables language condition embeddings to guide mask generation at each decoding stage, while progressively updating them with emerging query embeddings.
-        </div>
-      </div>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="results">
@@ -384,144 +325,41 @@
       <p>
         FlowSeg improves over prior methods on RefCOCO, RefCOCO+, and RefCOCOg, with stronger gains on more challenging splits.
       </p>
-      <div class="asset">
-        <div class="asset-header">Table 1 Screenshot Placeholder: Referring Expression Segmentation Results</div>
-        <div class="asset-body">
-          <div>
-            Placeholder table screenshot:<br>
-            <code>assets/table_1_refcoco_results.png</code><br><br>
-            Table title:<br>
-            <code>Referring expression segmentation results on RefCOCO, RefCOCO+, and RefCOCOg.</code>
-          </div>
-        </div>
-      </div>
-      <div class="table-wrap" aria-label="Referring expression segmentation results">
-        <table>
-          <thead>
-            <tr>
-              <th>Method</th>
-              <th>RefCOCO val</th>
-              <th>RefCOCO testA</th>
-              <th>RefCOCO testB</th>
-              <th>RefCOCO+ val</th>
-              <th>RefCOCO+ testA</th>
-              <th>RefCOCO+ testB</th>
-              <th>RefCOCOg val</th>
-              <th>RefCOCOg test</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>LISA-7B</td><td>74.9</td><td>79.1</td><td>72.3</td><td>65.1</td><td>70.8</td><td>58.1</td><td>67.9</td><td>70.6</td></tr>
-            <tr><td>PixelLM-7B</td><td>73.0</td><td>76.5</td><td>68.2</td><td>66.3</td><td>71.7</td><td>58.3</td><td>69.3</td><td>70.5</td></tr>
-            <tr><td>GSVA-7B</td><td>76.4</td><td>77.4</td><td>72.8</td><td>64.5</td><td>67.7</td><td>58.6</td><td>71.1</td><td>72.0</td></tr>
-            <tr><td>SAM4MLLM-7B</td><td>79.6</td><td>82.8</td><td>76.1</td><td>73.5</td><td>77.8</td><td>65.8</td><td>74.5</td><td>74.6</td></tr>
-            <tr><td>PSALM</td><td>83.6</td><td>84.7</td><td>81.6</td><td>72.9</td><td>75.5</td><td>70.1</td><td>73.8</td><td>74.4</td></tr>
-            <tr><td>HyperSeg</td><td>84.8</td><td>85.7</td><td>83.4</td><td>79.0</td><td>83.5</td><td>75.2</td><td>79.4</td><td>78.9</td></tr>
-            <tr><td>X-SAM</td><td>85.1</td><td>87.1</td><td>83.4</td><td>78.0</td><td>81.0</td><td>74.4</td><td>83.8</td><td>83.9</td></tr>
-            <tr class="ours"><td>FlowSeg (Ours)</td><td>85.8</td><td>87.4</td><td>84.8</td><td>80.2</td><td>84.5</td><td>76.9</td><td>86.5</td><td>86.1</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <figure class="paper-figure">
+        <img src="assets/table_1_refcoco_results.png" alt="Referring expression segmentation results on RefCOCO, RefCOCO+, and RefCOCOg" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Referring expression segmentation results on RefCOCO, RefCOCO+, and RefCOCOg.</figcaption>
+      </figure>
 
       <h3>Reasoning Segmentation</h3>
       <p>
-        On ReasonSeg test, FlowSeg reaches 54.7 cIoU, outperforming X-SAM by 13.7 points.
+        On ReasonSeg test, FlowSeg reaches 54.7 cIoU, outperforming the baseline by 13.7 points.
       </p>
-      <div class="asset">
-        <div class="asset-header">Table 2 Screenshot Placeholder: ReasonSeg Results</div>
-        <div class="asset-body">
-          <div>
-            Placeholder table screenshot:<br>
-            <code>assets/table_2_reasonseg_results.png</code><br><br>
-            Table title:<br>
-            <code>Reasoning segmentation results on ReasonSeg validation and test sets.</code>
-          </div>
-        </div>
-      </div>
-      <div class="table-wrap" aria-label="Reasoning segmentation results">
-        <table>
-          <thead>
-            <tr>
-              <th>Method</th>
-              <th>Val gIoU</th>
-              <th>Val cIoU</th>
-              <th>Test gIoU</th>
-              <th>Test cIoU</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>LISA-7B</td><td>44.0</td><td>46.0</td><td>36.8</td><td>34.1</td></tr>
-            <tr><td>LISA-7B (ft.)</td><td>52.9</td><td>54.0</td><td>47.3</td><td>48.4</td></tr>
-            <tr><td>HyperSeg</td><td>59.2</td><td>56.7</td><td>-</td><td>-</td></tr>
-            <tr><td>X-SAM</td><td>56.6</td><td>32.9</td><td>57.8</td><td>41.0</td></tr>
-            <tr class="ours"><td>FlowSeg (Ours)</td><td>62.4</td><td>49.2</td><td>60.5</td><td>54.7</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="analysis">
-      <h2>Analysis</h2>
-      <p>
-        Oracle candidate analysis shows that X-SAM and FlowSeg generate similarly high-quality candidate masks, while FlowSeg improves the final selection through stronger semantic alignment.
-      </p>
-      <div class="grid">
-        <div class="note">
-          <strong>Oracle cIoU</strong>
-          Both models reach about 91% oracle cIoU on RefCOCO/+/g val sets, suggesting similar candidate generation capacity.
-        </div>
-        <div class="note">
-          <strong>Failure Recovery</strong>
-          FlowSeg recovers a large portion of X-SAM failure cases, with an average +44.6 cIoU gain on cases where baseline cIoU is below 0.5.
-        </div>
-        <div class="note">
-          <strong>Low Overhead</strong>
-          The BSF module adds +5.93M parameters and +4.28 ms per sample compared with the Qwen3 baseline in the reported setting.
-        </div>
-      </div>
+      <figure class="paper-figure">
+        <img src="assets/table_2_reasonseg_results.png" alt="Reasoning segmentation results on ReasonSeg validation and test sets" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Reasoning segmentation results on ReasonSeg validation and test sets.</figcaption>
+      </figure>
     </section>
 
     <section id="visualization">
       <h2>Qualitative Results</h2>
       <p>
-        FlowSeg produces more accurate masks with finer details compared with X-SAM, especially for ambiguous referring expressions and complex object boundaries.
+        FlowSeg produces more accurate masks with finer details compared with prior work, especially for ambiguous referring expressions and complex object boundaries.
       </p>
-      <div class="asset">
-        <div class="asset-header">Figure 3: Qualitative Comparison on RefCOCO/+/g</div>
-        <div class="asset-body">
-          <div>
-            Placeholder image file:<br>
-            <code>assets/figure_3_refcoco_qualitative.png</code><br><br>
-            Original paper source:<br>
-            <code>1_materials/4_RES_vis.pdf</code>
-          </div>
-        </div>
-        <div class="caption">
-          Qualitative comparison on RefCOCO/+/g. Replace this block with the paper figure or a screenshot exported from the final PDF.
-        </div>
-      </div>
-      <div class="asset">
-        <div class="asset-header">Appendix Visualization Placeholder: Reasoning Segmentation</div>
-        <div class="asset-body">
-          <div>
-            Placeholder image file:<br>
-            <code>assets/figure_4_reasoning_qualitative.png</code><br><br>
-            Suggested paper source:<br>
-            <code>1_materials/4_REA_vis_appendix.pdf</code>
-          </div>
-        </div>
-        <div class="caption">
-          Optional qualitative results for ReasonSeg from the appendix.
-        </div>
-      </div>
+      <figure class="paper-figure">
+        <img src="assets/figure_3_refcoco_qualitative.png" alt="Qualitative comparison on RefCOCO, RefCOCO+, and RefCOCOg" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Qualitative comparison on RefCOCO/+/g.</figcaption>
+      </figure>
+      <figure class="paper-figure">
+        <img src="assets/figure_4_reasoning_qualitative.png" alt="Qualitative results on ReasonSeg" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Qualitative results on ReasonSeg.</figcaption>
+      </figure>
     </section>
 
     <section id="citation">
       <h2>Citation</h2>
-      <p class="small">Replace the placeholders below with the final ICML 2026 metadata after publication.</p>
       <pre><code>@inproceedings{flowseg2026,
   title     = {FlowSeg: Dynamic Semantic Flow for LLM-Conditioned Segmentation},
-  author    = {Author One and Author Two and Author Three},
+  author    = {Zekang Zhang and Guangyu Gao and Youyun Tang and ChengJing Wu and Xiaochao Qu and Chi Harold Liu and Jianbo Jiao and Yunchao Wei and Luoqi Liu and Ting Liu},
   booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
   year      = {2026}
 }</code></pre>
